@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignalScope · Network Diagnostics</title>
+<meta name="description" content="SignalScope · Professional signal monitoring, speed test, dual SIM analysis, coverage map, and network diagnostics. 信号监测、5G测速、双卡分析、体验地图与网络诊断。">
+<link rel="icon" href="favicon.ico">
+<style>
+:root{
+  --bg:#16171E; --surface:#1E1F27; --text:#E8EAF4; --text2:#B4B8C9; --blue:#7DA6FF;
+  --joy:#FFD54F; --calm:#4DA8FF; --anx:#FF7043; --sad:#7E57C2; --ener:#2ECC71;
+}
+*{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--text);
+font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Helvetica, Arial, Noto Sans, "PingFang SC", "Hiragino Sans GB", "Microsoft Yahei", sans-serif;}
+a{color:var(--blue);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:40px 24px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand img.icon{width:40px;height:40px;border-radius:12px}
+.lang-switch{display:flex;gap:8px;background:var(--surface);border-radius:12px;padding:6px}
+.lang-switch button{all:unset;cursor:pointer;padding:6px 14px;border-radius:10px;color:var(--text2);font-weight:600}
+.lang-switch button.active{background:var(--blue);color:#0B1220}
+.hero{display:grid;grid-template-columns:1.1fr 0.9fr;gap:36px;align-items:center;margin-top:40px}
+.hero h1{font-size:40px;line-height:1.1;margin:0 0 16px}
+.hero p.lead{color:var(--text2);font-size:18px;margin:0 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.button{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#0B1220;font-weight:700;
+  padding:14px 22px;border-radius:14px;box-shadow:0 10px 30px rgba(125,166,255,.25);}
+.button.ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15)}
+.card{background:var(--surface);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25);}
+.section{margin-top:80px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.tag{display:inline-block;padding:6px 10px;border-radius:8px;font-size:13px}
+.sample{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);background:#0f1118;aspect-ratio:9/19.5;object-fit:cover}
+.footer{margin-top:80px;color:var(--text2);font-size:14px;border-top:1px solid rgba(255,255,255,.08);padding:32px 0}
+.colorbar{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--joy),var(--anx),var(--ener),var(--calm),var(--sad));}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.gallery img{width:100%;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);background:#0f1118;aspect-ratio:9/19.5;object-fit:cover}
+@media (max-width:960px){ .hero{grid-template-columns:1fr} }
+
+.nav-links{display:flex;gap:18px;align-items:center}
+.nav-links a{color:var(--text2);font-weight:600}
+.nav-links a:hover{color:var(--text)}
+</style>
+</head>
+<body>
+<div class="container">
+  <nav>
+    <div class="brand">
+      <img class="icon" src="app_icon.png" alt="SignalScope icon">
+      <span>SignalScope · 网络诊断</span>
+    </div>
+    <div class="nav-links"><a href="#privacy" data-en="Privacy" data-zh="隐私"></a><a href="#support" data-en="Support" data-zh="支持"></a></div><div class="lang-switch">
+      <button id="btn-en" class="active">English</button>
+      <button id="btn-zh">中文</button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1 data-en="Professional network diagnostics for iPhone" data-zh="专业的 iPhone 网络诊断工具"></h1>
+      <p class="lead" data-en="Monitor signal, carrier, 4G/5G status, run advanced speed tests, compare dual SIM performance, and export diagnostic reports."
+         data-zh="实时监测信号、运营商与 4G/5G 状态，进行深度测速，分析双卡表现，并导出专业诊断报告。"></p>
+      <div class="cta">
+        <a href="https://chenkaitech.github.io/HueFlow/" class="button" data-en="Download on the App Store" data-zh="App Store 下载"></a>
+        <a href="#features" class="button ghost" data-en="Explore features" data-zh="查看功能"></a>
+      </div>
+      <div style="margin-top:24px;color:var(--text2)">
+        <span>• </span><span data-en="Signal monitor · 5G speed test · Dual SIM analysis" data-zh="信号监测 · 5G测速 · 双卡分析"></span>
+      </div>
+      <div style="margin-top:16px" class="colorbar" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2 data-en="Core features" data-zh="核心功能"></h2>
+    <div class="grid-3" style="margin-top:24px">
+      <div class="card">
+        <div class="tag" style="background:rgba(77,168,255,.18);color:var(--calm)">Overview</div>
+        <h3 style="margin:12px 0" data-en="Real-time network overview" data-zh="实时网络状态总览"></h3>
+        <p class="text2" data-en="Track signal status, carrier details, network technology, and a live health score in one clear dashboard."
+           data-zh="在一个清晰的仪表盘中实时查看信号状态、运营商信息、网络技术与健康评分。"></p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:rgba(255,213,79,.18);color:var(--joy)">Timeline</div>
+        <h3 style="margin:12px 0" data-en="History and network timeline" data-zh="历史记录与信号时间轴"></h3>
+        <p class="text2" data-en="Automatically log signal drops, carrier changes, test results, and manual location markers for easy review."
+           data-zh="自动记录信号跌落、网络变化、测速结果与手动位置标记，方便随时回溯。"></p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:rgba(46,204,113,.18);color:var(--ener)">Speed Test</div>
+        <h3 style="margin:12px 0" data-en="Advanced speed testing" data-zh="多维度网络测速"></h3>
+        <p class="text2" data-en="Measure download, upload, ping, jitter, and packet loss with automatic or manual server selection."
+           data-zh="支持下载、上传、延迟、抖动与丢包测试，并可自动或手动选择测速服务器。"></p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:rgba(126,87,194,.18);color:var(--sad)">Map</div>
+        <h3 style="margin:12px 0" data-en="Experience map" data-zh="信号体验地图"></h3>
+        <p class="text2" data-en="View historical speed tests and signal issue points on a map to find better network coverage nearby."
+           data-zh="在地图中查看历史测速结果与信号异常点，帮助你寻找附近更好的网络覆盖区域。"></p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:rgba(255,112,67,.18);color:var(--anx)">Dual SIM</div>
+        <h3 style="margin:12px 0" data-en="Dual SIM management" data-zh="双卡增强管理"></h3>
+        <p class="text2" data-en="Compare SIM or eSIM performance, assign aliases such as Work or Personal, and review routing changes."
+           data-zh="对比不同 SIM 或 eSIM 的表现，为卡片设置“工作”“私人”等别名，并查看路由切换状态。"></p>
+      </div>
+      <div class="card">
+        <div class="tag" style="background:rgba(77,168,255,.18);color:var(--blue)">Reports</div>
+        <h3 style="margin:12px 0" data-en="Reports and insights" data-zh="报告与智能洞察"></h3>
+        <p class="text2" data-en="Analyze long-term network trends, receive optimization suggestions, and export professional diagnostic reports."
+           data-zh="分析长期网络趋势，提供优化建议，并支持导出专业诊断报告用于排查问题。"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-en="Screenshots" data-zh="界面预览"></h2>
+    <p class="lead" data-en="Replace the images below with your real App Store screenshots."
+       data-zh="将下方图片替换为你的真实 App Store 截图。"></p>
+    <div class="gallery" style="margin-top:16px">
+      <img src="en_1.png" data-en-src="en_1.png" data-zh-src="zh_1.png" alt="screenshot 1">
+      <img src="en_2.png" data-en-src="en_2.png" data-zh-src="zh_2.png" alt="screenshot 2">
+      <img src="en_3.png" data-en-src="en_3.png" data-zh-src="zh_3.png" alt="screenshot 3">
+      <img src="en_4.png" data-en-src="en_4.png" data-zh-src="zh_4.png" alt="screenshot 4">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h2 id="privacy" data-en="Privacy" data-zh="隐私"></h2>
+        <p class="text2" data-en="SignalScope is designed to help you understand your network experience while keeping control of your data."
+           data-zh="SignalScope 帮助你理解网络体验，同时尽可能让你的数据保持可控。"></p>
+        <ul style="margin:12px 0 0 18px; color: var(--text2); line-height:1.7">
+          <li data-en="Network measurements, logs, and reports are used to provide diagnostics and history features."
+              data-zh="网络测量数据、日志与报告仅用于提供诊断与历史记录功能。"></li>
+          <li data-en="Location access is used only for the experience map, signal history, and network issue markers."
+              data-zh="位置信息仅用于体验地图、历史记录与网络异常点标记。"></li>
+          <li data-en="You stay in control of exported reports and shared diagnostic files."
+              data-zh="导出的报告与诊断文件始终由你自行控制和分享。"></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2 id="support" data-en="Support" data-zh="支持"></h2>
+        <p class="text2" data-en="Have questions, bug reports, or product feedback? Contact us by email or visit the GitHub page."
+           data-zh="如果你有问题、Bug 反馈或产品建议，欢迎通过邮件联系，或访问 GitHub 页面。"></p>
+        <p><a href="mailto:freesysck@outlook.com">freesysck@outlook.com</a></p>
+        <p>
+          <a href="https://github.com/chenkaitech/HueView" target="_blank" rel="noopener"
+             data-en="GitHub Repository" data-zh="GitHub 仓库"></a><br>
+          <a href="https://github.com/chenkaitech/HueView/issues" target="_blank" rel="noopener"
+             data-en="Report an issue on GitHub" data-zh="在 GitHub 提交问题"></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="grid-2">
+      <div>
+        <strong>SignalScope · 网络诊断</strong><br>
+        <span data-en="© 2026 CXY Studio. All rights reserved."
+              data-zh="© 2026 CXY Studio。保留所有权利。"></span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+function swapLangImages(lang){
+  document.querySelectorAll("img[data-en-src]").forEach(img=>{
+    const src = img.getAttribute(lang==="zh" ? "data-zh-src" : "data-en-src");
+    if(src) img.setAttribute("src", src);
+  });
+}
+function setLang(lang){
+  document.querySelectorAll("[data-en]").forEach(el=>{
+    const text = el.getAttribute(lang === "zh" ? "data-zh" : "data-en");
+    if(text!==null){ el.textContent = text; }
+    swapLangImages(lang);
+  });
+  document.getElementById("btn-en").classList.toggle("active", lang==="en");
+  document.getElementById("btn-zh").classList.toggle("active", lang==="zh");
+  localStorage.setItem("signalscope-lang", lang);
+}
+document.getElementById("btn-en").onclick=()=>setLang("en");
+document.getElementById("btn-zh").onclick=()=>setLang("zh");
+const saved = localStorage.getItem("signalscope-lang") || (navigator.language.startsWith("zh")?"zh":"en");
+setLang(saved);
+</script>
+</body>
+</html>
